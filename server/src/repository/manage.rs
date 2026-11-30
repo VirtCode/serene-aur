@@ -1,5 +1,5 @@
 use crate::repository::crypto;
-use anyhow::{anyhow, Context};
+use anyhow::{Context, anyhow};
 use std::os::unix;
 use std::path::{Path, PathBuf};
 use tokio::process::Command;
@@ -25,15 +25,22 @@ async fn sign_repository(name: &str, dir: &Path) -> anyhow::Result<()> {
         .await
         .context("failed to sign repository database")?;
     if !sig_path(db_path).exists() {
-        unix::fs::symlink(sig_path(db_archive_path), sig_path(db_path))
-            .context("failed to link repository database signature")?;
+        unix::fs::symlink(
+            sig_path(db_archive_path).file_name().expect("this is a file"),
+            sig_path(db_path),
+        )
+        .context("failed to link repository database signature")?;
     }
+
     crypto::sign(&sig_path(files_archive_path), files_archive_path)
         .await
         .context("failed to sign repository files")?;
     if !sig_path(files_path).exists() {
-        unix::fs::symlink(sig_path(files_archive_path), sig_path(files_path))
-            .context("failed to link repository database signature")?;
+        unix::fs::symlink(
+            sig_path(files_archive_path).file_name().expect("this is a file"),
+            sig_path(files_path),
+        )
+        .context("failed to link repository database signature")?;
     }
 
     Ok(())
