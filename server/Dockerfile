@@ -3,8 +3,8 @@ FROM rustlang/rust:nightly-alpine3.23 AS builder
 WORKDIR /app
 
 RUN apk add --no-cache musl-dev
-# install nettle for signing
-RUN apk add --no-cache nettle-dev clang clang-libclang pkgconfig capnproto-dev
+# install openssl for signing
+RUN apk add --no-cache openssl-dev clang clang-libclang pkgconfig capnproto-dev
 # install pacman for libalpm
 RUN apk add --no-cache pacman-dev
 # install git for dynamic version

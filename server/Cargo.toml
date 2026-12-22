@@ -58,7 +58,7 @@ anyhow = "1.0.75"
 lazy_static = "1.4.0"
 
 # crypto
-sequoia-openpgp = { version = "2.2.0" }
+sequoia-openpgp = { version = "2.2.0", default-features = false, features = [ "crypto-openssl" ] }
 sequoia-gpg-agent = { version = "0.6.2" }
 
 [lints.clippy]
